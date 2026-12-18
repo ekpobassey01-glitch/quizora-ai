@@ -4,4 +4,4 @@ compatibility_date = "2024-01-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "quizora-ai-db"
-database_id = "REPLACE_WITH_YOUR_D1_ID"
+database_id = "d650fc36-caa2-40e9-a783-8ea4f69439d7"
