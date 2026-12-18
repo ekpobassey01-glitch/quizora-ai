@@ -1,51 +1,189 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QUIZORA A+</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QUIZORA A+</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#050d26;color:#fff}
 .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;background:radial-gradient(ellipse at 50% 30%,#1a2f6a,#071233 60%,#050d26)}
-.qwrap{position:relative;width:240px;height:240px}.qring{position:absolute;inset:0;border-radius:50%;border:10px solid #f5c542;box-shadow:0 0 70px rgba(245,197,66,1),0 0 140px rgba(245,197,66,.6);animation:pulse 2.2s infinite}.q{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:150px;font-weight:900;color:#f5c542;text-shadow:0 0 30px #f5c542}
+.qwrap{position:relative;width:240px;height:240px}
+.qring{position:absolute;inset:0;border-radius:50%;border:10px solid #f5c542;box-shadow:0 0 70px rgba(245,197,66,1),0 0 140px rgba(245,197,66,.6);animation:pulse 2.2s infinite}
+.q{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:150px;font-weight:900;color:#f5c542;text-shadow:0 0 30px #f5c542}
 @keyframes pulse{0%,100%{box-shadow:0 0 60px rgba(245,197,66,.8)}50%{box-shadow:0 0 90px rgba(245,197,66,1)}}
-h1{font-size:38px;margin:18px 0 2px}h1 span{color:#f5c542}.sub{opacity:.8;font-size:13px;margin-bottom:18px}
+h1{font-size:38px;margin:18px 0 2px;letter-spacing:1px}h1 span{color:#f5c542}
+.sub{opacity:.8;font-size:13px;margin-bottom:18px}
 .btn{width:100%;max-width:380px;padding:16px;border-radius:28px;font-size:16px;font-weight:900;cursor:pointer;border:0;margin:6px 0}
-.gold{background:linear-gradient(180deg,#ffe27a,#f5c542);color:#071233}.green{background:#25D366;color:#fff}.white{background:#fff;color:#071233}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:200;display:none;align-items:center;justify-content:center;padding:12px}.modal.open{display:flex}
-.box{background:#12265e;border:2px solid #f5c542;border-radius:18px;padding:18px;width:100%;max-width:420px}
+.gold{background:linear-gradient(180deg,#ffe27a,#f5c542);color:#071233}
+.green{background:#25D366;color:#fff}
+.white{background:#fff;color:#071233}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:200;display:none;align-items:center;justify-content:center;padding:12px}
+.modal.open{display:flex}
+.box{background:#12265e;border:2px solid #f5c542;border-radius:18px;padding:18px;width:100%;max-width:420px;max-height:94vh;overflow:auto}
 input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #2a4a9a;background:#0a1a4a;color:#fff;margin:6px 0}
-button{padding:12px;border-radius:10px;border:0;background:#f5c542;color:#071233;font-weight:800;cursor:pointer;margin:4px 2px}button.ghost{background:transparent;border:1px solid #f5c542;color:#f5c542}button.w{width:100%}
-.small{font-size:13px;opacity:.85}.hidden{display:none!important}.chat{background:#0a1a4a;border-radius:12px;padding:10px;white-space:pre-wrap;text-align:left;min-height:60px}
+button{padding:12px;border-radius:10px;border:0;background:#f5c542;color:#071233;font-weight:800;cursor:pointer;margin:4px 2px}
+button.ghost{background:transparent;border:1px solid #f5c542;color:#f5c542}
+button.w{width:100%}
+.small{font-size:13px;opacity:.85}
+.hidden{display:none!important}
+.chat{background:#0a1a4a;border-radius:12px;padding:10px;white-space:pre-wrap;text-align:left;min-height:60px}
 .topbar{display:flex;justify-content:space-between;padding:12px;background:#0a1a4a;border-bottom:2px solid #f5c542}
-</style></head><body>
+.big-num{font-size:24px;font-weight:900;color:#f5c542;text-align:center}
+.center{text-align:center}
+</style>
+</head>
+<body>
+
+<!-- FRONTPAGE -->
 <div id="front"><div class="hero">
 <div class="qwrap"><div class="qring"></div><div class="q">Q</div></div>
-<h1>QUIZORA <span>A+</span></h1><div class="sub">SMART • SECURE • SCALABLE</div>
+<h1>QUIZORA <span>A+</span></h1>
+<div class="sub">SMART • SECURE • SCALABLE</div>
 <button class="btn gold" onclick="openM('admin')">🔐 Admin Login</button>
 <button class="btn green" onclick="openM('new')">📝 New Student</button>
 <button class="btn white" onclick="openM('return')">👋 Returning Student</button>
 </div></div>
 
+<!-- DASHBOARD AFTER LOGIN -->
 <div id="dash" class="hidden"><div class="topbar"><b>QUIZORA <span style="color:#f5c542">A+</span></b><span id="dashName"></span></div><div style="padding:14px;max-width:520px;margin:0 auto"><div id="dashContent"></div><button class="ghost" onclick="goHome()" style="width:100%">🏠 Back</button></div></div>
 
-<div class="modal" id="m-admin"><div class="box"><h3>🔐 Admin Login</h3><p class="small">First time? Create username + password.</p><input id="ad_user" placeholder="Admin Username"><input id="ad_pass" type="password" placeholder="Create / Enter Password"><button onclick="adminLogin()" class="w">Login →</button><div id="adminArea" class="hidden"><hr><select id="a_level"><option>Common Entrance</option><option>JSS 1</option><option>JSS 2</option><option>JSS 3</option><option>SS 1</option><option>SS 2</option><option>SS 3</option></select><select id="a_subj"><option>Mathematics</option><option>English</option><option>Physics</option><option>Chemistry</option><option>Biology</option></select><button onclick="genPin()" class="w">Generate PIN →</button><div id="pinResult" class="chat">PIN will appear here...</div></div><button class="ghost w" onclick="closeM()">Close</button></div></div>
+<!-- ADMIN LOGIN -->
+<div class="modal" id="m-admin"><div class="box">
+<h3>🔐 Admin Login</h3>
+<p class="small">First time? Create username + password below.</p>
+<input id="ad_user" placeholder="Admin Username">
+<input id="ad_pass" type="password" placeholder="Create / Enter Password">
+<button onclick="adminLogin()" class="w">Login →</button>
+<div id="adminArea" class="hidden"><hr>
+<select id="a_level"><option>Common Entrance</option><option>JSS 1</option><option>JSS 2</option><option>JSS 3</option><option>SS 1</option><option>SS 2</option><option>SS 3</option></select>
+<select id="a_subj"><option>Mathematics</option><option>English</option><option>Physics</option><option>Chemistry</option><option>Biology</option></select>
+<button onclick="genPin()" class="w">Generate PIN →</button>
+<div id="pinResult" class="chat">PIN will appear here...</div>
+</div>
+<button class="ghost w" onclick="closeM()">Close</button>
+</div></div>
 
-<div class="modal" id="m-new"><div class="box"><h3>📝 New Student</h3><p class="small">Create your one-time Username + Password only. Class / Subject / Real Name comes AFTER login.</p><input id="n_user" placeholder="Create Username"><input id="n_pass" type="password" placeholder="Create Password"><button onclick="newStudentNext()" class="w" style="background:#25D366;color:#fff">Continue → Subscription</button><button class="ghost w" onclick="closeM()">Close</button></div></div>
+<!-- NEW STUDENT - ONLY USERNAME + PASSWORD -->
+<div class="modal" id="m-new"><div class="box">
+<h3>📝 New Student</h3>
+<p class="small">Create your one-time Username + Password only. Class / Subject / Real Name comes AFTER login.</p>
+<input id="n_user" placeholder="Create Username">
+<input id="n_pass" type="password" placeholder="Create Password">
+<button onclick="newStudentNext()" class="w" style="background:#25D366;color:#fff">Continue → Subscription</button>
+<button class="ghost w" onclick="closeM()">Close</button>
+</div></div>
 
-<div class="modal" id="m-pay"><div class="box"><h3>💰 Subscription</h3><p>Pay to subscribe. Send proof on WhatsApp to get PIN.</p><button onclick="document.getElementById('acct').classList.remove('hidden')" class="w">🏦 Open Account — See Account Number</button><div id="acct" class="hidden chat">Opay<br><b style="font-size:22px">8147699555</b><br>Ekpo Bassey</div><button onclick="window.open('https://wa.me/2348147699555?text='+encodeURIComponent('Hello Mr B, I am '+ (document.getElementById('n_user').value||'a new student') +'. I have paid for Quizora Tutorial. Here is my proof.'))" class="w" style="background:#25D366;color:#fff">💬 WhatsApp — Send Proof</button><p class="small">After Mr. B sends you PIN, enter it:</p><input id="n_pin" placeholder="Enter Your PIN"><button onclick="enterPinNew()" class="w">Enter PIN →</button><button class="ghost w" onclick="closeM()">Close</button></div></div>
+<!-- SUBSCRIPTION -->
+<div class="modal" id="m-pay"><div class="box">
+<h3>💰 Subscription</h3>
+<p class="center">Pay to subscribe. Send proof on WhatsApp to get your PIN.</p>
+<button onclick="document.getElementById('acct').classList.remove('hidden')" class="w">🏦 Open Account — See Account Number</button>
+<div id="acct" class="hidden chat center">
+Opay Account Number<br>
+<div class="big-num">8147699555</div>
+Ekpo Bassey
+</div>
+<p class="center">WhatsApp: <b>08147699555</b></p>
+<button onclick="window.open('https://wa.me/2348147699555?text='+encodeURIComponent('Hello Mr B, I am '+ (document.getElementById('n_user').value||'a new student') +'. I have paid for Quizora Tutorial. Here is my proof.'))" class="w" style="background:#25D366;color:#fff">💬 WhatsApp — Send Proof (08147699555)</button>
+<p class="small">After Mr. B sends you PIN, enter it below:</p>
+<input id="n_pin" placeholder="Enter Your PIN">
+<button onclick="enterPinNew()" class="w">Enter PIN →</button>
+<button class="ghost w" onclick="closeM()">Close</button>
+</div></div>
 
-<div class="modal" id="m-return"><div class="box"><h3>👋 Returning Student</h3><input id="r_user" placeholder="Username"><input id="r_pass" type="password" placeholder="Password"><button onclick="returnLogin()" class="w">Login →</button><div id="pinBox" class="hidden"><hr><p class="small">Enter your Unique PIN:</p><input id="r_pin" placeholder="PIN e.g. QZ-XXXXXX"><button onclick="enterPinReturn()" class="w">Enter PIN →</button></div><button class="ghost w" onclick="closeM()">Close</button></div></div>
+<!-- RETURNING STUDENT -->
+<div class="modal" id="m-return"><div class="box">
+<h3>👋 Returning Student</h3>
+<input id="r_user" placeholder="Username">
+<input id="r_pass" type="password" placeholder="Password">
+<button onclick="returnLogin()" class="w">Login →</button>
+<div id="pinBox" class="hidden"><hr>
+<p class="small">Enter your Unique PIN:</p>
+<input id="r_pin" placeholder="PIN e.g. QZ-XXXXXX">
+<button onclick="enterPinReturn()" class="w">Enter PIN →</button>
+</div>
+<button class="ghost w" onclick="closeM()">Close</button>
+</div></div>
 
 <script>
 const API="https://quizora-ai-api.ekpobassey01.workers.dev";
-let deviceId=localStorage.getItem("qz_device")||("DEV-"+Math.random().toString(36).slice(2,10));localStorage.setItem("qz_device",deviceId);
-function openM(id){closeM();document.getElementById("m-"+id).classList.add("open")}function closeM(){document.querySelectorAll(".modal").forEach(m=>m.classList.remove("open"))}
+let deviceId=localStorage.getItem("qz_device")||("DEV-"+Math.random().toString(36).slice(2,10));
+localStorage.setItem("qz_device",deviceId);
+
+function openM(id){closeM();document.getElementById("m-"+id).classList.add("open")}
+function closeM(){document.querySelectorAll(".modal").forEach(m=>m.classList.remove("open"))}
 function goHome(){document.getElementById("dash").classList.add("hidden");document.getElementById("front").classList.remove("hidden")}
 function showDash(name,html){document.getElementById("front").classList.add("hidden");document.getElementById("dash").classList.remove("hidden");document.getElementById("dashName").textContent=name;document.getElementById("dashContent").innerHTML=html;closeM()}
 async function api(p,b){const r=await fetch(API+p,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});return r.json()}
-async function adminLogin(){if(!ad_user.value||!ad_pass.value)return alert("Enter username + password");let s=localStorage.getItem("qz_admin");if(!s){localStorage.setItem("qz_admin",ad_user.value+":"+ad_pass.value);alert("Admin account created!")}else if(s!==ad_user.value+":"+ad_pass.value)return alert("Wrong Admin password");document.getElementById("adminArea").classList.remove("hidden")}
-async function genPin(){const d=await api("/api/admin/generate-pin",{password:prompt("Enter Super Key"),curriculum:"Nigerian (NERDC)",level:a_level.value,subject:a_subj.value});if(d.error)return alert(d.error);document.getElementById("pinResult").textContent="✅ PIN: "+d.pin+" | Expires: "+d.expires_at}
-function newStudentNext(){if(!n_user.value||!n_pass.value)return alert("Create Username + Password");localStorage.setItem("qz_user_"+n_user.value,JSON.stringify({pass:n_pass.value}));localStorage.setItem("qz_current",n_user.value);openM('pay')}
-function profileForm(pin){return `<h3>✅ PIN Accepted</h3><p class="small">Now complete your profile:</p><input id="p_name" placeholder="Type Your Real Name"><select id="p_class"><option value="">Select Your Class</option><option>Common Entrance</option><option>Primary 1</option><option>Primary 2</option><option>Primary 3</option><option>Primary 4</option><option>Primary 5</option><option>Primary 6</option><option>JSS 1</option><option>JSS 2</option><option>JSS 3</option><option>SS 1</option><option>SS 2</option><option>SS 3</option><option>University Year 1</option><option>University Year 2</option><option>University Year 3</option><option>University Year 4</option><option>University Year 5</option></select><select id="p_subj"><option value="">Select Your Subject</option><option>Mathematics</option><option>English</option><option>Physics</option><option>Chemistry</option><option>Biology</option><option>Further Maths</option><option>Economics</option><option>CRS</option><option>IRS</option><option>Government</option><option>Literature</option></select><button onclick="saveProfile('${pin}')" style="width:100%;background:#25D366;color:#fff">Save & Start Learning →</button><div id="learnArea"></div>`}
-function saveProfile(pin){if(!p_name.value||!p_class.value||!p_subj.value)return alert("Fill Real Name + Class + Subject");const u=localStorage.getItem("qz_current");let s=JSON.parse(localStorage.getItem("qz_user_"+u)||"{}");s.name=p_name.value;s.cls=p_class.value;s.subj=p_subj.value;localStorage.setItem("qz_user_"+u,JSON.stringify(s));document.getElementById("dashName").textContent=s.name;document.getElementById("learnArea").innerHTML=`<hr><h3>Welcome ${s.name}</h3><div class="chat">Class: ${s.cls}<br>Subject: ${s.subj}</div><div class="chat" id="orc">Oracle ready for ${s.cls} ${s.subj}...</div><input id="oq" placeholder="Ask Oracle..." style="width:100%;padding:12px;border-radius:10px;background:#0a1a4a;color:#fff;border:1px solid #2a4a9a"><button onclick="askO()" style="width:100%">Ask Oracle →</button>`;window._pin=pin}
-async function askO(){const q=document.getElementById("oq").value;if(!q)return;document.getElementById("orc").textContent="Thinking...";const d=await api("/tutorial/oracle",{pin:window._pin,prompt:q});document.getElementById("orc").textContent=d.answer||d.error}
-async function enterPinNew(){const u=localStorage.getItem("qz_current");const d=await api("/tutorial/verify",{pin:n_pin.value,username:u,deviceId});if(d.error)return alert(d.error);showDash(u,profileForm(n_pin.value))}
-function returnLogin(){const s=JSON.parse(localStorage.getItem("qz_user_"+r_user.value)||"null");if(!s)return alert("No account. Use New Student first.");if(s.pass!==r_pass.value)return alert("Wrong password");localStorage.setItem("qz_current",r_user.value);document.getElementById("pinBox").classList.remove("hidden")}
-async function enterPinReturn(){const u=localStorage.getItem("qz_current");const d=await api("/tutorial/verify",{pin:r_pin.value,username:u,deviceId});if(d.error)return alert(d.error);showDash(u,profileForm(r_pin.value))}
-</script></body></html>
+
+// ADMIN - Dharmine / You create username + first time password
+async function adminLogin(){
+  if(!ad_user.value||!ad_pass.value) return alert("Enter username + password");
+  let s=localStorage.getItem("qz_admin");
+  if(!s){localStorage.setItem("qz_admin",ad_user.value+":"+ad_pass.value);alert("Admin account created! Welcome "+ad_user.value)}
+  else if(s!==ad_user.value+":"+ad_pass.value) return alert("Wrong Admin password");
+  document.getElementById("adminArea").classList.remove("hidden");
+}
+async function genPin(){
+  const d=await api("/api/admin/generate-pin",{password:prompt("Enter Super Key to generate PIN"),curriculum:"Nigerian (NERDC)",level:a_level.value,subject:a_subj.value});
+  if(d.error) return alert(d.error);
+  document.getElementById("pinResult").textContent="✅ PIN: "+d.pin+" | Expires: "+d.expires_at+" | Send to student on WhatsApp 08147699555";
+}
+
+// NEW STUDENT - ONLY username + password first
+function newStudentNext(){
+  if(!n_user.value||!n_pass.value) return alert("Create Username + Password");
+  localStorage.setItem("qz_user_"+n_user.value,JSON.stringify({pass:n_pass.value}));
+  localStorage.setItem("qz_current",n_user.value);
+  openM('pay');
+}
+
+// PROFILE FORM - ONLY AFTER LOGIN + PIN
+function profileForm(pin){
+  return `<h3>✅ PIN Accepted</h3><p class="small">Now complete your profile:</p>
+  <input id="p_name" placeholder="Type Your Real Name">
+  <select id="p_class"><option value="">Select Your Class</option><option>Common Entrance</option><option>Primary 1</option><option>Primary 2</option><option>Primary 3</option><option>Primary 4</option><option>Primary 5</option><option>Primary 6</option><option>JSS 1</option><option>JSS 2</option><option>JSS 3</option><option>SS 1</option><option>SS 2</option><option>SS 3</option><option>University Year 1</option><option>University Year 2</option><option>University Year 3</option><option>University Year 4</option><option>University Year 5</option></select>
+  <select id="p_subj"><option value="">Select Your Subject</option><option>Mathematics</option><option>English</option><option>Physics</option><option>Chemistry</option><option>Biology</option><option>Further Maths</option><option>Economics</option><option>CRS</option><option>IRS</option><option>Government</option><option>Literature</option></select>
+  <button onclick="saveProfile('${pin}')" style="width:100%;background:#25D366;color:#fff">Save & Start Learning →</button>
+  <div id="learnArea"></div>`;
+}
+function saveProfile(pin){
+  if(!p_name.value||!p_class.value||!p_subj.value) return alert("Fill Real Name + Class + Subject");
+  const u=localStorage.getItem("qz_current");
+  let s=JSON.parse(localStorage.getItem("qz_user_"+u)||"{}");
+  s.name=p_name.value; s.cls=p_class.value; s.subj=p_subj.value;
+  localStorage.setItem("qz_user_"+u,JSON.stringify(s));
+  document.getElementById("dashName").textContent=s.name;
+  document.getElementById("learnArea").innerHTML=`<hr><h3>Welcome ${s.name}</h3><div class="chat">Class: ${s.cls}<br>Subject: ${s.subj}</div><div class="chat" id="orc">Oracle ready for ${s.cls} ${s.subj}...</div><input id="oq" placeholder="Ask Oracle..." style="width:100%;padding:12px;border-radius:10px;background:#0a1a4a;color:#fff;border:1px solid #2a4a9a"><button onclick="askO()" style="width:100%">Ask Oracle →</button>`;
+  window._pin=pin;
+}
+async function askO(){
+  const q=document.getElementById("oq").value; if(!q) return;
+  document.getElementById("orc").textContent="Thinking...";
+  const d=await api("/tutorial/oracle",{pin:window._pin,prompt:q});
+  document.getElementById("orc").textContent=d.answer||d.error;
+}
+async function enterPinNew(){
+  const u=localStorage.getItem("qz_current");
+  const d=await api("/tutorial/verify",{pin:n_pin.value,username:u,deviceId});
+  if(d.error) return alert(d.error);
+  showDash(u,profileForm(n_pin.value));
+}
+
+// RETURNING STUDENT
+function returnLogin(){
+  const s=JSON.parse(localStorage.getItem("qz_user_"+r_user.value)||"null");
+  if(!s) return alert("No account found. Use New Student first.");
+  if(s.pass!==r_pass.value) return alert("Wrong password");
+  localStorage.setItem("qz_current",r_user.value);
+  document.getElementById("pinBox").classList.remove("hidden");
+}
+async function enterPinReturn(){
+  const u=localStorage.getItem("qz_current");
+  const d=await api("/tutorial/verify",{pin:r_pin.value,username:u,deviceId});
+  if(d.error) return alert(d.error);
+  showDash(u,profileForm(r_pin.value));
+}
+</script>
+</body>
+</html>
