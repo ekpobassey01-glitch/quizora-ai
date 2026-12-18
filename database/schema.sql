@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS super_admin (id TEXT PRIMARY KEY, username TEXT UNIQUE, password_hash TEXT, passport_url TEXT, created_at TEXT);
+CREATE TABLE IF NOT EXISTS tutorial_pins (id TEXT PRIMARY KEY, pin TEXT UNIQUE, locked_name TEXT, locked_username TEXT, locked_phone TEXT, locked_device TEXT, curriculum TEXT, level TEXT, subject TEXT, exam TEXT, duration_months INTEGER, amount INTEGER, expires_at TEXT, status TEXT, created_at TEXT);
+CREATE TABLE IF NOT EXISTS tutorial_students (id TEXT PRIMARY KEY, full_name TEXT, username TEXT, dob TEXT, gender TEXT, phone TEXT, parent TEXT, address TEXT, school TEXT, curriculum TEXT, level TEXT, subject TEXT, exam TEXT, passport_url TEXT, pin TEXT, device_id TEXT, created_at TEXT);
+CREATE TABLE IF NOT EXISTS live_classes (id TEXT PRIMARY KEY, class_code TEXT UNIQUE, teacher TEXT, topic TEXT, created_at TEXT);
